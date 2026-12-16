@@ -75,7 +75,7 @@ print('wheelhouse:', WHEELHOUSE, '| data:', DATA_DIR)
 os.environ['PYTHONPATH'] = 'src'
 ```
 
-✅ Expect: a line like `wheelhouse: /kaggle/input/... | data: /kaggle/input/...`
+<img src="https://raw.githubusercontent.com/TechNaom/TechNaom/main/assets/icons/circle-check.svg" width="16" height="16" align="center" alt=""> Expect: a line like `wheelhouse: /kaggle/input/... | data: /kaggle/input/...`
 
 ### Cell 2: Install the harness and vLLM
 
@@ -95,7 +95,7 @@ sh('pip install -q --no-deps --force-reinstall ' + ' '.join(sorted(str(w) for w 
 sh('nvidia-smi --query-gpu=name,memory.total --format=csv')
 ```
 
-✅ Expect (takes a few minutes): a list of GPUs at the end, e.g. four lines of `NVIDIA L4, 23034 MiB`.
+<img src="https://raw.githubusercontent.com/TechNaom/TechNaom/main/assets/icons/circle-check.svg" width="16" height="16" align="center" alt=""> Expect (takes a few minutes): a list of GPUs at the end, e.g. four lines of `NVIDIA L4, 23034 MiB`.
 
 ### Cell 3: Start the model server
 
@@ -123,7 +123,7 @@ print('vLLM up:', server.base_url, 'tp =', tp, 'gpus =', gpus)
 sh(f'python scripts/make_agents.py --model {MODEL}')
 ```
 
-✅ Expect (5–15 minutes): `vLLM up: http://127.0.0.1:8000 tp = 4 gpus = 4`, then `k0: baseline...` through `k5: ...`
+<img src="https://raw.githubusercontent.com/TechNaom/TechNaom/main/assets/icons/circle-check.svg" width="16" height="16" align="center" alt=""> Expect (5–15 minutes): `vLLM up: http://127.0.0.1:8000 tp = 4 gpus = 4`, then `k0: baseline...` through `k5: ...`
 
 ### Cell 4: Run the agent
 
@@ -134,7 +134,7 @@ sh(f'python -m g4swe.run_eval --mode agent --backend local --agent agents/k0 '
    f'--data-dir {DATA_DIR} --task-ids rich_2725 fastapi_14786', check=False)
 ```
 
-✅ Expect: for each task a line like `resolved=True exit=0 tools=23 412.5s`
+<img src="https://raw.githubusercontent.com/TechNaom/TechNaom/main/assets/icons/circle-check.svg" width="16" height="16" align="center" alt=""> Expect: for each task a line like `resolved=True exit=0 tools=23 412.5s`
 
 ### Cell 5: Summarise and package the results
 
